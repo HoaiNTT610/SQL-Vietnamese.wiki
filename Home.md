@@ -26,12 +26,12 @@ Tất nhiên, ở ứng dụng bạn vẫn có thể đưa params vào thay vì 
 
 # **Trình tự thực thi các mệnh đề trong một câu truy vấn như sau.**
 
-(7) SELECT (8) DISTINCT (10) <TOP> <danh sách các cột>
-(1) FROM <tên bảng 1>
-(3) <kiểu join> JOIN <tên bảng 2>
-(2) ON <các điều kiện join>
-(4) WHERE <các điều kiện where>
-(5) GROUP BY <danh sách các cột group by>
-(6) HAVING <các điều kiện having>
-(9) ORDER BY <danh sách các cột order by>
+- (7) SELECT (8) DISTINCT (10) <TOP> <danh sách các cột>
+- (1) FROM <tên bảng 1>
+- (3) <kiểu join> JOIN <tên bảng 2>
+- (2) ON <các điều kiện join>
+- (4) WHERE <các điều kiện where>
+- (5) GROUP BY <danh sách các cột group by>
+- (6) HAVING <các điều kiện having>
+- (9) ORDER BY <danh sách các cột order by>
 
