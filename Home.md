@@ -35,3 +35,44 @@ Tất nhiên, ở ứng dụng bạn vẫn có thể đưa params vào thay vì 
 - (6) HAVING <các điều kiện having>
 - (9) ORDER BY <danh sách các cột order by>
 
+# **Mối quan hệ giữa Server-Client**
+
+Khi bạn dùng SSMS (SQL Server Management Studio) để chạy câu lệnh thì
+- SQL Server (server side)
+- SSMS (client side).
+
+SELECT * FROM SourceTable;
+- Client SSMS sẽ gửi câu lệnh tới SQL server
+- SQL server tìm , xử lý truy vấn và trả về kết quả
+- SQL gửi tệp kết quả tới SSMS Client
+- SSMS Client nhận và hiển thị dữ liệu trên lưới (grid) — tốn RAM, tốn thời gian render.
+- Trường hợp này Kết quả truyền ra khỏi server, bị giới hạn bởi network bandwidth và client processing speed.
+
+SQL gửi kết quả tới SSMS Client, đối với bước xử lý này, tốc độ sẽ phụ thuộc vào:
+- băng thông giữa Server và Client
+- data size của tệp kết quả ( đây chính là lý do vì sao select cột cụ thể tốt hơn select *)
+
+SELECT * INTO NewTable FROM SourceTable
+- Client SSMS sẽ gửi câu lệnh tới SQL server
+- SQL server tìm , xử lý truy vấn và trả về kết quả
+- SQL server ghi tệp kết quả vào NewTable — ngay trên tại server (disk I/O nội bộ)
+- Không gửi dữ liệu qua mạng, không cần SSMS hiển thị gì.
+- Trường hợp này Toàn bộ xử lý nằm trong engine → rất nhanh, vì không tốn chi phí network, serialization, hay UI rendering.
+
+## **Kiểm tra xem “SELECT bị giới hạn bởi network và client”**
+
+Dùng Client Statistics trong SSMS
+- Trong SSMS, nhấn Ctrl + Shift + Alt + S (hoặc menu:Query → Include Client Statistics).
+- Chạy lại câu lệnh:SELECT * FROM SourceTable;
+
+Sau khi chạy xong, xem tab Client Statistics:
+- Bytes received from server → lượng dữ liệu truyền qua network
+- Network server time vs Total execution time → tỉ lệ thời gian truyền nhận
+- Client processing time → thời gian SSMS hiển thị dữ liệu (render grid)
+
+Nếu:
+- “Bytes received” cao (vài trăm MB → vài GB)
+- “Client processing time” chiếm lớn
+- “Total execution time” >> “Network server time”
+
+→ Nghĩa là bạn đang bị nghẽn bởi network hoặc client UI (SSMS), không phải do SQL Server xử lý chậm.
