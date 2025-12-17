@@ -1,6 +1,7 @@
 
 <img width="2048" height="1117" alt="image" src="https://github.com/user-attachments/assets/af7bc889-5051-408a-a8de-b0fe47e459f4" />
 
+<img width="1024" height="565" alt="image" src="https://github.com/user-attachments/assets/5e08a7fb-615f-4f1d-9609-ca8ef7e1c7b8" />
 
 # **Tại sao nên dùng Stored Procedure thay vì SQL text query**
 
