@@ -3,6 +3,8 @@
 
 <img width="1024" height="565" alt="image" src="https://github.com/user-attachments/assets/5e08a7fb-615f-4f1d-9609-ca8ef7e1c7b8" />
 
+<img width="800" height="1200" alt="1777818794199" src="https://github.com/user-attachments/assets/df0a7285-198b-475a-99ba-4bcd57f3c6cb" />
+
 # **Tại sao nên dùng Stored Procedure thay vì SQL text query**
 
 ## **1. Tối ưu hiệu suất**
