@@ -1,3 +1,49 @@
+# Khái niệm ACID
+<pre>
+Atomicity
+- hoặc là tất cả các câu lệnh trong transaction đều thành công
+- hoặc là không có câu lệnh nào được thực thi cả
+Nếu một bước bị lỗi, toàn bộ transaction sẽ bị hủy bỏ (Rollback) về trạng thái ban đầu.
+Ví dụ: Bạn chuyển tiền từ ví A sang ví B.
+- Bước 1: Trừ tiền ví A.
+- Bước 2: Cộng tiền ví B.
+Nếu Bước 1 chạy xong nhưng Bước 2 lỗi (ví dụ: mất mạng)
+-> SQL Server sẽ hồi phục lại tiền cho ví A như chưa từng có chuyện gì xảy ra.
+</pre>
+
+<pre>
+Consistency
+- đảm bảo rằng một transaction chỉ có thể chuyển cơ sở dữ liệu từ một trạng thái hợp lệ này
+sang một trạng thái hợp lệ khác. 
+- Tất cả các quy tắc dữ liệu (Constraints như Primary Key, Foreign Key, Unique, Check...)
+đều phải được tôn trọng trước và sau khi transaction diễn ra.
+
+Ví dụ: Tài khoản ngân hàng có quy định "Số dư không được âm". 
+Nếu một transaction cố tình rút quá số tiền đang có
+-> SQL Server sẽ ngăn chặn và báo lỗi để giữ cho dữ liệu luôn đúng quy tắc.
+</pre>
+
+<pre>
+Isolation
+Khi có hàng trăm người cùng truy cập và sửa đổi dữ liệu một lúc
+-> các transaction phải hoạt động độc lập và không can thiệp vào nhau
+
+Mức cô lập Read Uncommitted: Là một sự "gian lận" để tăng tốc độ
+-> chấp nhận mất một phần tính Isolation để đổi lấy hiệu năng hệ thống
+</pre>
+
+<pre>
+Durability (Tính bền vững)
+Một khi transaction đã được thông báo thành công (Commit)
+-> kết quả của nó sẽ được lưu lại vĩnh viễn vào hệ thống. 
+Ngay cả khi máy chủ bị mất điện đột ngột, crash hệ điều hành ngay sau đó
+-> dữ liệu cũng không bị mất đi.
+
+Khi bạn commit, SQL Server sẽ ghi dữ liệu vào file nhật ký trước (Transaction Log - ghi trên đĩa cứng) 
+rồi mới xác nhận thành công.
+Nếu máy chủ sập, khi khởi động lại, SQL Server sẽ đọc file log này để khôi phục lại những gì đã commit
+-> (quá trình Roll-forward).
+</pre>
 
 <img width="2048" height="1117" alt="image" src="https://github.com/user-attachments/assets/af7bc889-5051-408a-a8de-b0fe47e459f4" />
 
