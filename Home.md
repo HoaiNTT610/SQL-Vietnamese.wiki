@@ -1,3 +1,7 @@
+# Tài liệu summary
+
+[SQL Architecture.pdf](https://github.com/user-attachments/files/29229842/SQL.Architecture.pdf)
+
 # Khái niệm ACID
 <pre>
 Atomicity
